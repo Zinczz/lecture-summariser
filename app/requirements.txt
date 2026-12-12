@@ -1,0 +1,5 @@
+pywebview==6.2.1
+send2trash>=1.8
+imageio-ffmpeg>=0.5
+mlx-whisper==0.4.3; sys_platform == "darwin"
+faster-whisper>=1.1; sys_platform == "win32"
