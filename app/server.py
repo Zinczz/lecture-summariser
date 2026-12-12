@@ -615,4 +615,7 @@ if __name__ == "__main__":
         import webview
         webview.create_window("Lecture Summariser", serve() + "/?native=1", width=1240, height=820,
                               min_size=(860, 560), js_api=Api(), vibrancy=not WINDOWS)
-        webview.start()
+        if WINDOWS:  # its own taskbar entry and icon, instead of Python's
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LectureSummariser")
+        webview.start(icon=str(ROOT / "icon.ico") if WINDOWS else None)
